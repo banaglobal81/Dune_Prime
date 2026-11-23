@@ -17,9 +17,16 @@ const BRANCH = "main";
 /** API secrets and integration settings, set in the dashboard on the api service. */
 const API_SECRET_NAMES = [
   "GOOGLE_SHEET_ID",
+  "GOOGLE_SHEET_TAB",
   "GOOGLE_SERVICE_ACCOUNT_EMAIL",
   "GOOGLE_PRIVATE_KEY",
   "RESEND_API_KEY",
+  // Hostinger mailbox hello@dunepr.com (SMTP)
+  "SMTP_HOST",
+  "SMTP_PORT",
+  "SMTP_SECURE",
+  "SMTP_USER",
+  "SMTP_PASS",
   "MAIL_REPLY_TO",
   "TEAM_ALERT_EMAILS",
   "TEAM_ALERT_WHATSAPP",
