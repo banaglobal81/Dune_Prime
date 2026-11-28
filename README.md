@@ -95,8 +95,9 @@ the handoff (date, name, email, type, timing, message, consent time, UTM source)
 ```
 
 With Turnstile on, the payload also carries `turnstileToken`. Any 2xx response counts as
-success; anything else shows an error to the visitor. A hidden honeypot field drops simple
-bots before sending.
+success; anything else shows an error to the visitor. While Turnstile is off, a hidden
+honeypot field drops simple bots before sending; with Turnstile on it is left out, because
+browser autofill can fill a hidden field and the inquiry would be dropped unnoticed.
 
 ## Switches and placeholders
 

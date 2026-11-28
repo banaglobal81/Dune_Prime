@@ -31,6 +31,9 @@ interface InquiryFormProps {
 
 const FIELD_ORDER: InquiryField[] = ["name", "email", "phone", "consent"];
 
+/** Name of the hidden bot-trap input (see the honeypot below). */
+const HONEYPOT_FIELD = "inq_ref";
+
 export function InquiryForm({ locale, copy, dialingOptions }: InquiryFormProps) {
   const service = useMemo(() => createInquiryService(), []);
   const [status, setStatus] = useState<Status>("idle");
@@ -60,7 +63,7 @@ export function InquiryForm({ locale, copy, dialingOptions }: InquiryFormProps) 
       phoneNumber: value("phone"),
       message: value("message"),
       consent: data.get("consent") === "on",
-      company: value("company"),
+      honeypot: value(HONEYPOT_FIELD),
       turnstileToken: value(TURNSTILE_FIELD),
     };
   };
@@ -223,11 +226,27 @@ export function InquiryForm({ locale, copy, dialingOptions }: InquiryFormProps) 
         />
       </div>
 
-      {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
-      <div className={styles.honeypot} aria-hidden="true">
-        <label htmlFor="inq-company">Company</label>
-        <input id="inq-company" name="company" tabIndex={-1} autoComplete="off" />
-      </div>
+      {/*
+        Honeypot: hidden from people and assistive tech; bots tend to fill it. Used only while
+        Turnstile is off. A hidden field can also be filled by browser autofill, and the
+        inquiry is then dropped without the visitor knowing, so with Turnstile on (the API
+        checks every inquiry) it is left out. The name is one autofill does not recognise.
+      */}
+      {turnstileSiteKey ? null : (
+        <div className={styles.honeypot} aria-hidden="true">
+          <label htmlFor="inq-ref">Reference code</label>
+          <input
+            id="inq-ref"
+            name={HONEYPOT_FIELD}
+            tabIndex={-1}
+            autoComplete="off"
+            data-1p-ignore
+            data-lpignore="true"
+            data-bwignore
+            data-form-type="other"
+          />
+        </div>
+      )}
 
       <div className={styles.full}>
         <label className={styles.consent} htmlFor="inq-consent">

@@ -27,8 +27,8 @@ export interface InquiryInput {
   phoneNumber: string;
   message: string;
   consent: boolean;
-  /** Honeypot. Real visitors never see or fill this field. */
-  company: string;
+  /** Honeypot. Real visitors never see or fill this field. Empty when Turnstile is on. */
+  honeypot: string;
   /** Cloudflare Turnstile token (empty when Turnstile is not configured). */
   turnstileToken: string;
 }

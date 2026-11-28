@@ -25,7 +25,7 @@ export class InquiryService {
     if (!this.validator.isValid(errors)) return { ok: false, reason: "invalid", errors };
 
     // Honeypot filled in: a bot. Pretend success and drop it.
-    if (input.company.trim()) return { ok: true };
+    if (input.honeypot.trim()) return { ok: true };
 
     try {
       await this.transport.send(this.toPayload(input, context));
