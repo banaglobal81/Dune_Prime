@@ -1,5 +1,8 @@
+import { setTimeout as sleep } from "node:timers/promises";
+
 import { JWT } from "google-auth-library";
 
+import { errorMessage } from "./logger.js";
 import {
   INQUIRER_TYPE_LABELS,
   INQUIRER_TYPES,
@@ -42,6 +45,9 @@ const COL = Object.fromEntries(SHEET_COLUMNS.map((name, index) => [name, index])
 const LAST_COLUMN = String.fromCharCode("A".charCodeAt(0) + SHEET_COLUMNS.length - 1);
 const REMINDER_COLUMN = String.fromCharCode("A".charCodeAt(0) + COL["Reminder sent"]);
 
+/** Waits before the 2nd and 3rd attempt of a Sheets call that failed temporarily. */
+const RETRY_DELAYS_MS: readonly number[] = [300, 1_000];
+
 interface SheetsConfig {
   sheetId: string;
   tab: string;
@@ -58,6 +64,7 @@ export class GoogleSheetsInquiryRepository implements InquiryRepository {
   constructor(
     private readonly config: SheetsConfig,
     private readonly logger: Logger,
+    private readonly retryDelaysMs: readonly number[] = RETRY_DELAYS_MS,
   ) {
     this.auth = new JWT({
       email: config.clientEmail,
@@ -161,25 +168,54 @@ export class GoogleSheetsInquiryRepository implements InquiryRepository {
     return encodeURIComponent(`'${this.config.tab.replace(/'/g, "''")}'!${a1}`);
   }
 
+  /**
+   * Calls the Sheets API, retrying when Google is briefly unavailable (429 / 5xx)
+   * or the connection drops. One wait per entry in `retryDelaysMs`.
+   */
   private async call<T = unknown>(
     path: string,
     init?: { method: string; body: unknown },
   ): Promise<T> {
-    const { token } = await this.auth.getAccessToken();
-    if (!token) throw new Error("Google auth returned no access token");
-    const response = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${this.config.sheetId}/${path}`,
-      {
-        method: init?.method ?? "GET",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: init ? JSON.stringify(init.body) : undefined,
-        signal: AbortSignal.timeout(10_000),
-      },
-    );
-    if (!response.ok) {
-      throw new Error(`Google Sheets ${response.status}: ${(await response.text()).slice(0, 300)}`);
+    const method = init?.method ?? "GET";
+    for (let attempt = 1; ; attempt += 1) {
+      const delay = this.retryDelaysMs[attempt - 1];
+      const { token } = await this.auth.getAccessToken();
+      if (!token) throw new Error("Google auth returned no access token");
+
+      let response: Response;
+      try {
+        response = await fetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${this.config.sheetId}/${path}`,
+          {
+            method,
+            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+            body: init ? JSON.stringify(init.body) : undefined,
+            signal: AbortSignal.timeout(10_000),
+          },
+        );
+      } catch (error) {
+        // No answer, so the request may have gone through. Reads and cell updates are
+        // safe to repeat; an append (POST) is not — it could add the row twice.
+        if (delay === undefined || method === "POST") throw error;
+        this.logger.warn("Google Sheets unreachable, retrying", {
+          attempt,
+          error: errorMessage(error),
+        });
+        await sleep(delay);
+        continue;
+      }
+
+      if (response.ok) return (await response.json()) as T;
+
+      const message = `Google Sheets ${response.status}: ${(await response.text()).slice(0, 300)}`;
+      const temporary = response.status === 429 || response.status >= 500;
+      if (!temporary || delay === undefined) throw new Error(message);
+      this.logger.warn("Google Sheets call failed, retrying", {
+        attempt,
+        status: response.status,
+      });
+      await sleep(delay);
     }
-    return (await response.json()) as T;
   }
 }
 
