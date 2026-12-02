@@ -283,6 +283,7 @@ export const th: Dictionary = {
       message: "ข้อความ",
       messagePlaceholder: "เขียนสั้น ๆ ก็เพียงพอ",
       consent: "ฉันยินยอมให้ Dune Prime ติดต่อฉันเกี่ยวกับการสอบถามนี้",
+      privacyLink: "วิธีที่เราใช้ข้อมูลของคุณ",
       submit: "ส่งข้อความ",
       submitting: "กำลังส่ง…",
       types: {

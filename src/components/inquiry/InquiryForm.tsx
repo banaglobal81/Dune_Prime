@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { DEFAULT_DIALING_REGION, OTHER_REGION, type DialingOption } from "@/content/dialing-codes";
-import type { Locale } from "@/i18n/config";
+import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { trackEvent } from "@/services/analytics";
 import { rememberFirstTouch } from "@/services/inquiry/attribution";
@@ -263,6 +263,9 @@ export function InquiryForm({ locale, copy, dialingOptions }: InquiryFormProps) 
           />
           <span>{t.consent}</span>
         </label>
+        <a className={styles.privacyLink} href={localizedPath(locale, "privacy")}>
+          {t.privacyLink}
+        </a>
         {errors.consent ? (
           <span id={errorId("consent")} className={styles.error}>
             {t.errors.consent}

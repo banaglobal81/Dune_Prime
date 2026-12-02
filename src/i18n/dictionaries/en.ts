@@ -292,6 +292,7 @@ export const en = {
       message: "Message",
       messagePlaceholder: "A few lines are enough.",
       consent: "I agree that Dune Prime may contact me about this inquiry.",
+      privacyLink: "How we use your data",
       submit: "Send inquiry",
       submitting: "Sending…",
       types: {

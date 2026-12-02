@@ -269,6 +269,7 @@ export const ko: Dictionary = {
       message: "내용",
       messagePlaceholder: "간단히 적어주셔도 됩니다.",
       consent: "Dune Prime이 이 문의와 관련해 연락하는 것에 동의합니다.",
+      privacyLink: "개인정보 처리방침 보기",
       submit: "문의 보내기",
       submitting: "보내는 중…",
       types: {
