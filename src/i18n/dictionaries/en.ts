@@ -2,6 +2,14 @@
  * English copy. Source: "Dune Prime 웹사이트 v4.4" (index.html, final T.en values).
  * The shape of this object is the contract every other language must satisfy.
  */
+/** One section of the privacy policy: paragraphs, an optional list, then paragraphs after it. */
+export interface PrivacySection {
+  heading: string;
+  body: string[];
+  items?: string[];
+  after?: string[];
+}
+
 export const en = {
   meta: {
     siteName: "Dune Prime Holiday Homes",
@@ -18,6 +26,11 @@ export const en = {
     portfolio: {
       title: "All homes",
       description: "Every home Dune Prime has contracted in Dubai, with its current status.",
+    },
+    privacy: {
+      title: "Privacy policy",
+      description:
+        "How Dune Prime Holiday Homes collects, uses and protects the personal data you share through this website.",
     },
     notFound: {
       title: "Page not found",
@@ -384,6 +397,91 @@ export const en = {
     lead: "Every home we have contracted, with its current status.",
   },
 
+  cookies: {
+    label: "Cookie consent",
+    body: "We use analytics cookies to understand how visitors use this site. They are only set if you accept. You can change your choice at any time.",
+    accept: "Accept",
+    decline: "Decline",
+    more: "Privacy policy",
+  },
+
+  privacy: {
+    title: "Privacy policy.",
+    updated: "Last updated: 2 December 2026",
+    lead: "This policy explains what personal data Dune Prime Holiday Homes collects through this website, why, and the choices you have.",
+    sections: [
+      {
+        heading: "Who we are",
+        body: [
+          "Dune Prime Holiday Homes L.L.C. (“Dune Prime”, “we”) is a holiday home operator in Dubai, United Arab Emirates, licensed by the Dubai Department of Economy and Tourism (DET Licence No. 1657365). We are responsible for the personal data described here.",
+          "For any question about this policy or your data, write to hello@dunepr.com.",
+        ],
+      },
+      {
+        heading: "What we collect",
+        body: ["When you send an inquiry, we receive:"],
+        items: [
+          "your name, email address and, if you give it, your phone number;",
+          "who you are (investor, owner, broker, financial partner or other) and your message;",
+          "the time you agreed to be contacted, the page you sent it from, and how you reached the site (for example a link or campaign tag).",
+        ],
+        after: [
+          "To keep the form free of spam, Cloudflare Turnstile checks each visit for automated activity, and our server briefly records IP addresses to limit repeated submissions. If you accept analytics cookies, Google Analytics also records how you use the site (see Cookies below).",
+        ],
+      },
+      {
+        heading: "How we use it",
+        body: [],
+        items: [
+          "to reply to your inquiry and continue the conversation you started, usually by email, phone or WhatsApp;",
+          "to send you an automatic confirmation that we received your message;",
+          "to keep the website and the form secure;",
+          "with your consent, to understand how the site is used and improve it.",
+        ],
+        after: [
+          "We rely on the consent you give in the form and in the cookie banner, on our legitimate interest in keeping the site secure, and on legal obligations where they apply. We do not sell your data or use it for advertising.",
+        ],
+      },
+      {
+        heading: "Who we share it with",
+        body: [
+          "Only with service providers that work for us and process data on our instructions: Google (the inquiry sheet and, if you accept, Google Analytics), Hostinger (our email), Railway (the server that receives the form) and Cloudflare (website delivery and spam protection). We may also share data with professional advisers under confidentiality, or with authorities when the law requires it.",
+          "Some of these providers process data outside the United Arab Emirates, for example in the United States or the European Union. We use providers that apply recognised safeguards to such transfers.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        body: [
+          "We keep inquiries while we are in contact with you and for up to 24 months after our last contact, then delete them, unless a longer period is required by law or you become a partner, in which case our agreement applies.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        body: [
+          "We do not use advertising cookies. Analytics cookies (Google Analytics) are only set after you select Accept in the cookie banner; if you decline, none are set. Cloudflare may set a strictly necessary security cookie to protect the form. You can change your choice at any time with “Cookie settings” at the bottom of every page.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        body: [
+          "Under the UAE Personal Data Protection Law and, where it applies, the EU GDPR, you can ask to see the personal data we hold about you, to correct or delete it, to restrict or object to its use, and to withdraw your consent at any time. Write to hello@dunepr.com and we will reply within 30 days. You may also complain to the data protection authority in your country.",
+        ],
+      },
+      {
+        heading: "Security",
+        body: [
+          "The site is served over an encrypted connection (HTTPS), access to inquiries is limited to our team, and the form is protected against automated abuse. No method of transmission is completely secure, but we take reasonable care to protect your data.",
+        ],
+      },
+      {
+        heading: "Changes to this policy",
+        body: [
+          "We may update this policy as our services change. The date at the top shows when it was last revised.",
+        ],
+      },
+    ] as PrivacySection[],
+  },
+
   footer: {
     about: "Luxury stays in Dubai, run as assets.",
     explore: "Explore",
@@ -397,6 +495,8 @@ export const en = {
       "Photos: Norlando Pobre (CC BY 2.0), Francisco Anzola (CC BY 2.0), giggel (CC BY 3.0), Iwona Rege (CC BY-SA 4.0), via Wikimedia Commons.",
     licensedBy: "Licensed by the Dubai Department of Economy and Tourism, Vacation Homes Rental",
     rights: "All rights reserved.",
+    privacy: "Privacy policy",
+    cookieSettings: "Cookie settings",
   },
 };
 

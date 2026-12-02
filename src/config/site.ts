@@ -5,6 +5,7 @@
  *   NEXT_PUBLIC_SITE_URL       Public origin, default https://dunepr.com (canonical URLs, sitemap, OG)
  *   NEXT_PUBLIC_FORM_ENDPOINT  Inquiry API URL (api/ service). Empty = demo mode, nothing is sent.
  *   NEXT_PUBLIC_TURNSTILE_SITE_KEY  Cloudflare Turnstile site key. Empty = no anti-spam widget.
+ *   NEXT_PUBLIC_GA_ID          Google Analytics 4 measurement ID (G-…). Empty = no analytics and no cookie banner.
  */
 
 export interface ContactDetails {
@@ -55,6 +56,11 @@ export const siteConfig = {
     banner: false,
     chat: false,
   } satisfies FeatureFlags,
+
+  /** GA4 loads only after the visitor accepts analytics cookies (see CookieConsent). */
+  analytics: {
+    gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
+  },
 
   inquiry: {
     endpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",

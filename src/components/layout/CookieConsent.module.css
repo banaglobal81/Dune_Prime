@@ -1,0 +1,85 @@
+/* Cookie banner: a small dark card, bottom left on desktop, full width on phones. */
+.banner {
+  position: fixed;
+  z-index: 50;
+  left: var(--gutter-left);
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  width: min(440px, calc(100vw - var(--gutter-left) - var(--gutter-right)));
+  padding: 22px 24px;
+  background: var(--dark);
+  color: var(--on-dark);
+  border: 1px solid var(--on-dark-line);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.text {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--on-dark-soft);
+}
+
+.link {
+  color: var(--on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Accept and Decline carry equal weight, as consent rules expect. */
+.button {
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--on-dark);
+  background: transparent;
+  border: 1px solid var(--on-dark-line);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.button:hover {
+  border-color: var(--on-dark);
+}
+
+.primary {
+  background: var(--on-dark);
+  color: var(--ink);
+  border-color: var(--on-dark);
+}
+
+.primary:hover {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.button:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--on-dark);
+  outline-offset: 3px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

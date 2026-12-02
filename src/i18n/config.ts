@@ -46,6 +46,7 @@ export const ROUTES = {
   home: "/",
   story: "/story/",
   portfolio: "/portfolio/",
+  privacy: "/privacy/",
 } as const;
 export type RouteKey = keyof typeof ROUTES;
 

@@ -75,6 +75,32 @@
   line-height: 1.7;
 }
 
+.policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.policies a,
+.textButton {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.textButton {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.policies a:hover,
+.textButton:hover {
+  color: #fff;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr 1fr;

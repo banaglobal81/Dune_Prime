@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 
 import { siteConfig } from "@/config/site";
-import type { Locale, RouteKey } from "@/i18n/config";
+import { localizedPath, type Locale, type RouteKey } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnnouncementBanner } from "./AnnouncementBanner";
+import { CookieConsent } from "./CookieConsent";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -15,7 +16,7 @@ interface PageShellProps {
   children: ReactNode;
 }
 
-/** Skip link, optional banner, header, main content and footer, shared by every page. */
+/** Skip link, optional banner, header, main content, footer and cookie banner, shared by every page. */
 export function PageShell({ locale, route, dict, children }: PageShellProps) {
   return (
     <>
@@ -29,6 +30,7 @@ export function PageShell({ locale, route, dict, children }: PageShellProps) {
       </main>
       <SiteFooter locale={locale} dict={dict} />
       <ScrollReveal />
+      <CookieConsent copy={dict.cookies} privacyHref={localizedPath(locale, "privacy")} />
     </>
   );
 }

@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { ContactValue } from "./ContactLinks";
+import { CookieSettingsButton } from "./CookieConsent";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -71,6 +72,10 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
         <p>{dict.footer.credits}</p>
         <p>
           © {year} {siteConfig.legalName} · {dict.footer.licensedBy} · {dict.footer.rights}
+        </p>
+        <p className={styles.policies}>
+          <Link href={localizedPath(locale, "privacy")}>{dict.footer.privacy}</Link>
+          <CookieSettingsButton label={dict.footer.cookieSettings} className={styles.textButton} />
         </p>
       </div>
     </footer>
